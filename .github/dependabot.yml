@@ -68,9 +68,10 @@ updates:
     ignore:
       - dependency-name: "*"
 
+  # Bundler takes the glob as a literal folder name, so it names the one
+  # example with a Gemfile.
   - package-ecosystem: bundler
-    directories:
-      - "/tests/data/**/*"
+    directory: "/tests/data/spdx-examples/software/example12/content/hello"
     schedule:
       interval: monthly
     ignore:

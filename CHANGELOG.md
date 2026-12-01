@@ -9,6 +9,7 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 ### Fixed
 
 - **The shell lint runs the runner image's shellcheck instead of downloading one.**
+- **Dependabot's monthly bundler run finds the one SPDX example with a `Gemfile`, instead of failing on a folder named `/tests/data/**/*`.**
 
 ## [0.2.5] - 2026-11-30
 
