@@ -148,3 +148,7 @@ dmypy.json
 .claude/
 skills-lock.json
 /.release/node_modules/
+
+# The SPDX example copied in tests/data keeps its Ruby lib/ folder, which the
+# Python rule above drops; its gemspec loads lib/hello/version.rb.
+!/tests/data/spdx-examples/software/example12/content/hello/lib/
