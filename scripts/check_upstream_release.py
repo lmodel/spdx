@@ -9,8 +9,9 @@ and compares the two byte for byte. It then asks GitHub for the tags of
 spdx/spdx-3-model, to see whether a newer release exists.
 
 It prints a Markdown report, and exits 1 when the file differs or a newer
-release exists. A release candidate newer than every release is reported, and
-does not fail the check.
+release exists. It exits 2 when nothing else needs a person but a source did
+not answer, as on a 403, a 503 or a timeout. A release candidate newer than
+every release is reported, and does not fail the check.
 
 Set ``GITHUB_TOKEN`` to raise the API rate limit. The script sends it to the
 GitHub API only, and not on to a host the API redirects to. Usage::
@@ -21,10 +22,12 @@ GitHub API only, and not on to a host the API redirects to. Usage::
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -103,18 +106,42 @@ def check() -> tuple[list[str], bool]:
     return report, attention
 
 
+def _unanswered(err: BaseException) -> bool:
+    """Whether a source did not answer: it refused, was busy or broke off.
+
+    A file that is gone, a refused redirect and an answer of another shape say
+    something about the source, so they need a person at once.
+    """
+    if isinstance(err, urllib.error.HTTPError):
+        return err.code in (403, 408, 429) or err.code >= 500
+    if isinstance(err, urllib.error.URLError):
+        return isinstance(err.reason, OSError)
+    return isinstance(
+        err, (ConnectionError, TimeoutError, EOFError, http.client.HTTPException)
+    )
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument(
         "--report", type=Path, help="also write the Markdown report to this file"
     )
     args = parser.parse_args(argv)
-    report, attention = check()
+    unanswered = False
+    try:
+        report, attention = check()
+    except (OSError, http.client.HTTPException) as err:
+        if not _unanswered(err):
+            raise
+        report, attention = [f"- **The check could not finish: `{err}`.**"], False
+        unanswered = True
     text = "\n".join(report) + "\n"
     print(text, end="")
     if args.report:
         args.report.write_text(text, encoding="utf-8")
-    return 1 if attention else 0
+    if attention:
+        return 1
+    return 2 if unanswered else 0
 
 
 if __name__ == "__main__":
