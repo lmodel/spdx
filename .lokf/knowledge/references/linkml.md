@@ -3,7 +3,7 @@ type: Reference
 id: https://w3id.org/lmodel/spdx/knowledge/references/linkml
 genre: reference
 title: LinkML
-description: "What the spdx repository takes from LinkML: the linkml-project-copier template at v0.5.0, LinkML 1.12.1 as uv.lock pins it, the generators gen-project and the recipes run, linkml-lint with the repository's own naming rule, and the runtime limits the tests and docs/about.md record."
+description: "What the spdx repository takes from LinkML: the linkml-project-copier template at v0.5.0, LinkML 1.12.2 as uv.lock pins it, the generators gen-project and the recipes run, linkml-lint with the repository's own naming rule, and the runtime limits the tests and docs/about.md record."
 resource: https://linkml.io/linkml/
 sources:
   - id: copier-answers.yml
@@ -26,13 +26,15 @@ sources:
     title: the lint recipe
 generated:
   by: process:ktl-librarian
-  at: "2026-10-29T19:19:54Z"
+  at: "2026-12-28T14:36:44Z"
 status: draft
+references:
+  - https://w3id.org/lmodel/spdx/knowledge/datasets/generated-artefacts
 ---
 
 # LinkML
 
-The repository was generated from the linkml-project-copier template, and `.copier-answers.yml` records its address, `https://github.com/linkml/linkml-project-copier`, and its version, v0.5.0.[^copier-answers.yml] `pyproject.toml` asks for `linkml-runtime` 1.9.4 or later at run time and `linkml` 1.9.3 or later for development, and `uv.lock` pins both at 1.12.1.[^pyproject.toml] [Generated artefacts](../datasets/generated-artefacts.md) lists the generators the recipes run.
+The repository was generated from the linkml-project-copier template, and `.copier-answers.yml` records its address, `https://github.com/linkml/linkml-project-copier`, and its version, v0.5.0.[^copier-answers.yml] `pyproject.toml` asks for `linkml-runtime` 1.9.4 or later at run time and `linkml` 1.9.3 or later for development, and `uv.lock` pins both at 1.12.2.[^pyproject.toml] [Generated artefacts](../datasets/generated-artefacts.md) lists the generators the recipes run.
 
 ## The linter
 

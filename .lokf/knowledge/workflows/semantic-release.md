@@ -15,9 +15,15 @@ sources:
     title: the release rules and the plugins
   - resource: .github/scripts/changelog-release.mjs
     title: the check, notes and promote commands
+  - id: release-package.json
+    resource: .release/package.json
+    title: the release-tools package, installed with npm ci --prefix .release
+    excerpt: The release job's tools, which .github/workflows/semantic-release.yml installs from package-lock.json with npm ci. Not a dependency of the schema.
+  - resource: .release/package-lock.json
+    title: the pinned versions npm ci installs
 generated:
   by: process:ktl-librarian
-  at: "2026-10-29T19:19:54Z"
+  at: "2026-12-28T14:36:44Z"
 status: draft
 ---
 
@@ -27,7 +33,7 @@ status: draft
 
 ## The plan job, on a pull request
 
-The `plan` job has `contents: read` and writes nothing. It installs pinned semantic-release packages with `--ignore-scripts`, and reads whether the commits would release: a `feat`, `fix` or `security` commit, or one marked breaking. When they would, it refuses to go on without a `v*` tag, refuses an empty Unreleased section, and refuses a pull request title without a releasing type, since a squash merge takes its subject from the title. Last, it previews the release with `semantic-release --dry-run`. A comment says that the `edited` type is there so that retitling a pull request runs the title check again.
+The `plan` job has `contents: read` and writes nothing. It installs pinned semantic-release packages from `.release/package-lock.json` with `--ignore-scripts`,[^release-package.json] and reads whether the commits would release: a `feat`, `fix` or `security` commit, or one marked breaking. When they would, it refuses to go on without a `v*` tag, refuses an empty Unreleased section, and refuses a pull request title without a releasing type, since a squash merge takes its subject from the title. Last, it previews the release with `semantic-release --dry-run`. A comment says that the `edited` type is there so that retitling a pull request runs the title check again.
 
 ## The release job, on a push to main
 
@@ -36,3 +42,5 @@ The `release` job runs in the `release` GitHub Environment with `contents: write
 A header comment asks that required reviewers be configured on the `release` Environment in the repository's own settings, or every qualifying merge to `main` cuts a release with no human step in between. [Release the schema](../playbooks/release.md) gives the whole procedure.
 
 [^semantic-release.yml]: .github/workflows/semantic-release.yml, the header comment, the on key and both jobs
+
+[^release-package.json]: .release/package.json, the release-tools package description naming package-lock.json as its lockfile

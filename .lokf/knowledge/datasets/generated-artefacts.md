@@ -3,7 +3,7 @@ type: Dataset
 id: https://w3id.org/lmodel/spdx/knowledge/datasets/generated-artefacts
 genre: reference
 title: Generated artefacts
-description: "Files generated from the spdx schema and never edited by hand: project/ (Excel, GraphQL, Java, JSON-LD, JSON Schema, OWL, a prefix map, protobuf, SHACL, ShEx, SQL and TypeScript), the dataclass and Pydantic models in src/spdx_linkml/datamodel/, the merged schema in docs/schema/, the gen-doc pages in docs/elements/ and the domain schema copy .lokf/schema/spdx.yaml."
+description: "Files generated from the spdx schema and never edited by hand: project/ (Excel, GraphQL, Java, JSON-LD, JSON Schema, a merged LinkML schema, OWL, a prefix map, protobuf, RDF Turtle, SHACL, ShEx, SQL and TypeScript), the dataclass and Pydantic models in src/spdx_linkml/datamodel/, the merged schema in docs/schema/, the gen-doc pages in docs/elements/ and the domain schema copy .lokf/schema/spdx.yaml."
 resource: project
 derivedFrom:
   - https://w3id.org/lmodel/spdx/knowledge/datasets/spdx-linkml-schema
@@ -25,13 +25,15 @@ sources:
     title: the merged schema
   - resource: .lokf/schema/spdx.yaml
     title: the adapt copy
-  - resource: project.justfile
-    title: the lokf-adapt recipe
+  - id: project.justfile
+    resource: project.justfile
+    title: the lokf-adapt, gen-merged-schema and gen-rdf recipes
+    excerpt: Write the schema as RDF Turtle; gen-project's rdf generator is switched off in LinkML
   - resource: .pre-commit-config.yaml
     title: the exclude list
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T21:24:46Z"
+  at: "2026-12-28T14:36:44Z"
 status: draft
 ---
 
@@ -43,7 +45,7 @@ Every file here comes from the schema, and a change goes into the converter, aft
 
 `just gen-project` runs LinkML's `gen-project` with `.linkml/generators.yaml` into `project/`, moves the Python files it writes into `src/spdx_linkml/datamodel/`, and writes the Pydantic model there with `gen-pydantic`.[^justfile] It then runs `gen-java`, `gen-typescript` and `gen-owl` on their own, because those generators ignore the configuration file or cannot make a folder. `.linkml/generators.yaml` turns the Markdown generator off and passes `mergeimports` to the others, and repeats for `gen-project` the OWL choices that `config.public.mk` gives `gen-owl`.[^generators.yaml] `config.public.mk` names the schema `spdx_linkml` in `src/spdx_linkml/schema`, and asks `gen-owl` to skip the vacuous axioms and to consolidate cardinality axioms.[^config.public.mk]
 
-The folder holds `excel/`, `graphql/`, `java/`, `jsonld/` (the schema and its JSON-LD context), `jsonschema/`, `owl/`, `prefixmap/`, `protobuf/`, `shacl/`, `shex/`, `sqlschema/` and `typescript/`.
+The folder holds `excel/`, `graphql/`, `java/`, `jsonld/` (the schema and its JSON-LD context), `jsonschema/`, `linkml/`, `owl/`, `prefixmap/`, `protobuf/`, `rdf/`, `shacl/`, `shex/`, `sqlschema/` and `typescript/`. Two recipes `gen-project` does not run write the last two: `just gen-merged-schema` writes one LinkML YAML with every import merged, as the copier template's own recipe does, and `just gen-rdf` writes the schema as RDF Turtle, since `gen-project`'s RDF generator is switched off in LinkML.[^project.justfile]
 
 ## The Python models
 
@@ -60,3 +62,5 @@ The folder holds `excel/`, `graphql/`, `java/`, `jsonld/` (the schema and its JS
 [^justfile]: justfile, the `gen-project`, `gen-python`, `gen-doc` and `_gen-yaml` recipes
 [^generators.yaml]: .linkml/generators.yaml, the generators gen-project runs and their arguments
 [^config.public.mk]: config.public.mk, the schema name, folder and generator arguments
+
+[^project.justfile]: project.justfile, the gen-merged-schema and gen-rdf recipes

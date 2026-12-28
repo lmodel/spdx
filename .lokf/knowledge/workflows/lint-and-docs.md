@@ -18,8 +18,11 @@ sources:
     title: the codespell and typos settings
 generated:
   by: process:ktl-librarian
-  at: "2026-10-29T19:19:54Z"
+  at: "2026-12-28T14:36:44Z"
 status: draft
+references:
+  - https://w3id.org/lmodel/spdx/knowledge/workflows/main
+  - https://w3id.org/lmodel/spdx/knowledge/workflows/knowledge-registrar
 ---
 
 # Lint & docs (lint-and-docs.yaml)

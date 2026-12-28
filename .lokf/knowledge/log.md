@@ -1,5 +1,21 @@
 # Change Log
 
+## 2026-12-28
+
+* **Changed**: Generated artefacts now lists `project/linkml/` and `project/rdf/`, which `just gen-merged-schema` and `just gen-rdf` write; `project.justfile` added both recipes on 2026-11-07, after this concept was derived.
+* **Changed**: Scope, influences and mappings no longer claims an influence from lmodel/slsa; README.md's Influences section, which stated it, is gone.
+* **Open question**: Scope, influences and mappings: README.md's Influences section, which said the schema's release asset and governance files follow lmodel/slsa, has been removed. Whether that still holds, and where it is now stated if so, cannot be settled from the repository as it stands.
+* **Changed**: LinkML now records 1.12.2, the version `uv.lock` pins since the 2026-12-22 dependency bump, and the body's existing link to Generated artefacts is now a typed `references` relation.
+* **Changed**: Security policy's surface list now names `scorecard.yml` and `codeql.yml`, which SECURITY.md already listed; neither workflow has a concept of its own yet.
+* **Changed**: the source map now names `.release/`, added 2026-11-15 and tracked by Dependabot, which fed no concept until Semantic release's sources picked it up this run.
+* **Changed**: Semantic release now names `.release/package.json` and `.release/package-lock.json` as the source of the pinned tools `npm ci --prefix .release` installs; neither path had a concept or a source entry.
+* **Changed**: Knowledge Librarian now describes six jobs (earlier, refresh, apply, publish, record, keep), the daily schedule gated to one weekday, and the `.lokf/pyproject.toml` skill pin that replaced `TRUST_LADDER_SKILLS_REF`; the sidecar moved from v0.59.0 to v0.80.0 across seven syncs since this concept was derived.
+* **Changed**: Knowledge sync now describes four jobs (earlier, sync, lock, publish), the daily schedule the workflow actually runs on, and the `.lokf/pyproject.toml` pin it moves; the old `review` and `push-workflows` jobs and the `TRUST_LADDER_SKILLS_REF` pin no longer exist.
+* **Open question**: Knowledge sync (knowledge-sync.yaml): CONTRIBUTING.md's item on the ktl pin still calls this workflow's pull request weekly. The workflow's own schedule is a daily cron (10 4 * * *) with no weekly gate, so that word in CONTRIBUTING.md may need updating.
+* **Changed**: Knowledge Registrar's scheduled run is 06:17 UTC, the cron line's own time, not 06:00.
+* **Changed**: Knowledge Release now packs an evidence table and signed build provenance beside the zip, compares the domain vocabulary as well as the bundle, and gates the Copilot skills on KNOWLEDGE_M365_ENABLED, none of which this concept named.
+* **Changed**: Lint & docs' existing links to Build and test and to Knowledge Registrar are now typed `references` relations; no relation had joined this concept to the graph.
+
 ## 2026-11-15
 
 * **Changed**: The concepts that state the project's Python floor or its test matrix say 3.11, since the project no longer supports Python 3.10.

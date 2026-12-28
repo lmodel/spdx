@@ -26,6 +26,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-11-15T03:02:58Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-28T14:36:44Z"
 ---
 
 # spdx documentation site
