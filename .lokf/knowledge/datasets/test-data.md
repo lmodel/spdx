@@ -37,6 +37,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-11-06T21:24:46Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-28T14:36:44Z"
 ---
 
 # Test data and schema tests

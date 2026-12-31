@@ -3,14 +3,14 @@ type: Explanation
 id: https://w3id.org/lmodel/spdx/knowledge/explanations/scope-and-influences
 genre: explanation
 title: Scope, influences and mappings
-description: "What the spdx schema renders and leaves out, and why: the SPDX 3.0.1 model alone, with no influences beyond it and no mappings; the five things the rendering adds; the model's individuals and the extension rule it leaves out; and where a document in SPDX's JSON-LD, or RDF written from the schema's data, differs from SPDX's own."
+description: "What the spdx schema renders and leaves out, and why: the SPDX 3.0.1 model alone, with no mappings; the five things the rendering adds; the model's individuals and the extension rule it leaves out; and where a document in SPDX's JSON-LD, or RDF written from the schema's data, differs from SPDX's own."
 resource: README.md
 about:
   - https://w3id.org/lmodel/spdx/knowledge/datasets/spdx-linkml-schema
 sources:
   - id: readme.md
     resource: README.md
-    title: What it models, Influences, Mappings and Not modelled here
+    title: What it models, Mappings and Not modelled here
   - id: about.md
     resource: docs/about.md
     title: What the rendering adds, and Where it differs from SPDX's serialisations
@@ -18,13 +18,13 @@ sources:
     title: the docs' opening page
 generated:
   by: process:ktl-librarian
-  at: "2026-10-29T19:19:54Z"
+  at: "2026-12-28T14:36:44Z"
 status: draft
 ---
 
 # Scope, influences and mappings
 
-The README says that the schema models the SPDX model at version 3.0.1, one module for each of its nine profiles.[^readme.md] `scripts/spdx_to_linkml.py` writes the modules from a copy of the published model, and every class, property and vocabulary value keeps its SPDX IRI. It names no influence beyond that model: the schema renders one specification, and its release asset and governance files follow lmodel/slsa. It names no mappings either, since each element is SPDX's own term under its SPDX IRI and no element names a term of another vocabulary.
+The README says that the schema models the SPDX model at version 3.0.1, one module for each of its nine profiles.[^readme.md] `scripts/spdx_to_linkml.py` writes the modules from a copy of the published model, and every class, property and vocabulary value keeps its SPDX IRI. It names no mappings: each element is SPDX's own term under its SPDX IRI and no element names a term of another vocabulary.
 
 ## What the rendering adds
 
@@ -46,3 +46,7 @@ A document in SPDX's JSON-LD serialisation does not validate against the schema 
 
 [^readme.md]: README.md, What it models, Influences, Mappings and Not modelled here
 [^about.md]: docs/about.md, What the rendering adds, and Where it differs from SPDX's serialisations
+
+## Open questions
+
+- 2026-12-28, process:ktl-librarian: README.md's Influences section, which said the schema's release asset and governance files follow lmodel/slsa, has been removed. Whether that still holds, and where it is now stated if so, cannot be settled from the repository as it stands.

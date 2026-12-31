@@ -26,6 +26,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-10-29T19:19:54Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-28T14:36:44Z"
 ---
 
 # Release the schema

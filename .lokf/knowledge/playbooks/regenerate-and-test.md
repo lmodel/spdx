@@ -29,6 +29,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-11-15T10:38:13Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-28T14:36:44Z"
 ---
 
 # Regenerate and test the schema

@@ -3,7 +3,7 @@ type: Service
 id: https://w3id.org/lmodel/spdx/knowledge/workflows/knowledge-release
 genre: reference
 title: Knowledge Release (knowledge-release.yaml)
-description: "The Knowledge Release workflow, .github/workflows/knowledge-release.yaml: dispatched with a release's tag, or started by a published release once KNOWLEDGE_RELEASE_ENABLED is true, it attaches `knowledge-<tag>-<name>.zip`, the domain schema as `schema-<tag>-spdx.yaml` and the Copilot skills to the release, but only when the bundle changed since the last release that carries one, or when force is set."
+description: "The Knowledge Release workflow, .github/workflows/knowledge-release.yaml: dispatched with a release's tag, or started by a published release once KNOWLEDGE_RELEASE_ENABLED is true, it attaches knowledge-<tag>-<name>.zip, the domain schema as schema-<tag>-<name>.yaml, an evidence table as evidence-<tag>-<name>.tsv, signed build provenance on a public repository, and, once KNOWLEDGE_M365_ENABLED is true, the Microsoft 365 Copilot skills, but only when the bundle or the domain vocabulary changed since the last release that carries one, or when force is set."
 resource: .github/workflows/knowledge-release.yaml
 relatedTo:
   - https://w3id.org/lmodel/spdx/knowledge/datasets/spdx-linkml-schema
@@ -21,13 +21,13 @@ sources:
     title: the item on the release in Releasing (maintainers)
 generated:
   by: process:ktl-librarian
-  at: "2026-10-29T19:19:54Z"
+  at: "2026-12-28T14:36:44Z"
 status: draft
 ---
 
 # Knowledge Release (knowledge-release.yaml)
 
-`.github/workflows/knowledge-release.yaml` is the workflow named "Knowledge Release". It attaches the knowledge bundle to a GitHub release as a zip file, so that a reader can take the bundle as it stood at that release without cloning the repository.[^knowledge-release.yaml] Beside it go the domain schema and, when `.lokf/m365/` is installed, the Microsoft 365 Copilot skills. It runs no LLM or agent, and it never commits or pushes. NOTICE says that it is a copy of a ktl-sidecar template from the Knowledge Trust Ladder repository.[^notice]
+`.github/workflows/knowledge-release.yaml` is the workflow named "Knowledge Release". It attaches the knowledge bundle to a GitHub release as a zip file, so that a reader can take the bundle as it stood at that release without cloning the repository.[^knowledge-release.yaml] Beside it go the domain schema, an evidence table of each concept's `generated` record and each `verified` event, signed build provenance on a public repository, and, once the repository variable `KNOWLEDGE_M365_ENABLED` is `true` and `.lokf/m365/` is installed, the Microsoft 365 Copilot skills. It runs no LLM or agent, and it never commits or pushes. NOTICE says that it is a copy of a ktl-sidecar template from the Knowledge Trust Ladder repository.[^notice]
 
 ## How it starts
 
@@ -35,8 +35,8 @@ A person, or [Semantic release](semantic-release.md), dispatches it with an exis
 
 ## Its two jobs
 
-- **`pack`**, named "Validate and pack the bundle (read-only)", runs with `contents: read`. It compares the bundle's git tree at the tag with its tree at the newest other published release that carries a bundle. When the two match and `force` is not set, the run ends with a notice and packs nothing. Otherwise it validates the bundle and its relation targets, runs the conventions script, and packs `knowledge-<tag>-<name>.zip` with its `.sha256`. `<name>` is the repository's name unless the repository variable `KNOWLEDGE_RELEASE_NAME` sets another. Because `.lokf/justfile` names a domain schema, it also packs that file as `schema-<tag>-<name>.yaml` with its `.sha256`, and one Copilot skill zip for each instructions file in `.lokf/m365/`.
-- **`attach`**, named "Attach the zip to the release (privileged)", runs only when `pack` packed something, with `contents: write`, `id-token: write` and `attestations: write`. It runs no third-party packages, checks each file against its checksum, attests build provenance when the repository is public, and uploads the files to the release, replacing an earlier upload of the same name.
+- **`pack`**, named "Validate and pack the bundle (read-only)", runs with `contents: read`. It compares the bundle's git tree at the tag, and the domain vocabulary `.lokf/justfile` names together with the local files it imports, with the same trees at the newest other published release that carries a bundle. When all of them match and `force` is not set, the run ends with a notice and packs nothing. Otherwise it validates the bundle and its relation targets, runs the conventions script, and packs `knowledge-<tag>-<name>.zip`, `schema-<tag>-<name>.yaml` and an evidence table, `evidence-<tag>-<name>.tsv`, one row for each concept's `generated` record and each `verified` event, each with its own `.sha256`. `<name>` is the repository's name unless the repository variable `KNOWLEDGE_RELEASE_NAME` sets another. Once the repository variable `KNOWLEDGE_M365_ENABLED` is `true` and `.lokf/m365/` is installed, it also packs one Copilot skill zip for each instructions file there.
+- **`attach`**, named "Attach the zip to the release (privileged)", runs only when `pack` packed something, with `contents: write`, `id-token: write` and `attestations: write`. It runs no third-party packages, checks each file against its checksum, and on a public repository writes each file's signed build provenance as `provenance-<tag>-<name>.intoto.jsonl`, then uploads the files to the release, replacing an earlier upload of the same name.
 
 The README says that a release carries the domain schema copy as `schema-<tag>-spdx.yaml`, on the terms CONTRIBUTING.md gives.[^readme.md] CONTRIBUTING.md says that the workflow attaches the schema copy and the bundle when the bundle changed, and that a release that changes only the schema needs a run with `force`.
 

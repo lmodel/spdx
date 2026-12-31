@@ -13,10 +13,10 @@ sources:
     title: every section
   - id: dependabot.yml
     resource: .github/dependabot.yml
-    title: the three update entries
+    title: three of its update entries
 generated:
   by: process:ktl-librarian
-  at: "2026-10-29T19:19:54Z"
+  at: "2026-12-28T14:36:44Z"
 status: draft
 ---
 
@@ -41,6 +41,7 @@ The repository releases a LinkML schema, the Python datamodel generated from it,
 - [Build and test](../workflows/main.md) and [Lint & docs](../workflows/lint-and-docs.md) on every pull request, and [Knowledge Registrar](../workflows/knowledge-registrar.md) on any pull request that touches `.lokf/`, run read-only jobs with `persist-credentials: false`, and `uv sync --locked` installs only what `uv.lock` pins.
 - [Semantic release](../workflows/semantic-release.md) pushes a changelog commit and a tag to `main` and dispatches the knowledge release. It runs only on a push to `main`, in the `release` Environment, and installs its pinned tools with `--ignore-scripts`.
 - [Knowledge website](../workflows/knowledge-website.md) builds without a write token. Only its deploy job holds `pages: write` and `id-token: write`, and that job runs only from `main`, once `KNOWLEDGE_WEBSITE_ENABLED` is `true`.
+- `scorecard.yml` and `codeql.yml`, which publish the OpenSSF Scorecard and scan the code, run with a read-only checkout; only the upload of results can write, `security-events: write`, and Scorecard also holds `id-token: write`.
 - [Upstream watch](../workflows/upstream-watch.md) runs weekly with a read-only checkout, and its one write scope, `issues: write`, opens or updates the finding's issue.
 - [Knowledge Librarian](../workflows/knowledge-librarian.md) and `.lokf/scripts/`, copies of the ktl-sidecar template, run an LLM agent on a schedule. The agent's job holds no write token, and the `publish` job, which runs no agent, confines the patch to the bundle and refuses a claim made in a person's name. A person merges the pull request. It is inert until `KNOWLEDGE_LIBRARIAN_ENABLED` is `true`.
 - [Knowledge Release](../workflows/knowledge-release.md) attaches the schema copy and the bundle to a release. It is inert until dispatched, and only its `attach` job, which runs no third-party packages, can write.
@@ -57,4 +58,4 @@ SECURITY.md says that three things are repository settings, not files, and are n
 SECURITY.md sends a problem in the SPDX model, and in the model copied under `src/spdx_linkml/schema/upstream/`, to the SPDX Project, and one in the copied SPDX examples to the spdx-examples repository. It sends a problem in LinkML, its generators and runtime to LinkML. It covers neither a compromised runner, upstream action or agent harness, nor whether the knowledge bundle is true.
 
 [^security.md]: SECURITY.md, every section
-[^dependabot.yml]: .github/dependabot.yml, the three update entries
+[^dependabot.yml]: .github/dependabot.yml, three of its update entries
