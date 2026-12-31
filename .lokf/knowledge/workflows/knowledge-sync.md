@@ -46,4 +46,4 @@ CONTRIBUTING.md says that the `ktl` pin and the sidecar copies move together, th
 
 ## Open questions
 
-- 2026-12-28, process:ktl-librarian: CONTRIBUTING.md's item on the ktl pin still calls this workflow's pull request weekly. The workflow's own schedule is a daily cron (10 4 * * *) with no weekly gate, so that word in CONTRIBUTING.md may need updating.
+- 2026-12-28, process:ktl-librarian: CONTRIBUTING.md's item on the ktl pin still calls this workflow's pull request weekly. The workflow's own schedule is a daily cron (`10 4 * * *`) with no weekly gate, so that word in CONTRIBUTING.md may need updating.
